@@ -1,54 +1,162 @@
+/* Global container styling */
 .container {
-  width: 280px;
-  color: #314d3e;
+  width: 320px;
+  background: linear-gradient(145deg, #f8f9fb, #e9ecf2);
+  color: #1c1c1c;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  padding-bottom: 10px;
 }
 
+/* Header */
 .title {
-  font-size: 14px;
-  font-weight: bold;
-  padding: 8px;
+  background: linear-gradient(135deg, #005c97, #363795);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 12px;
+  text-align: center;
+  letter-spacing: 0.3px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.2);
 }
 
-.textbox {
-  width: 100%;
-  font-size: 12px;
-  margin: 0;
-  padding: 0px 2px;
-}
-
-.textbox:focus {
-  outline: 0;
-  border-color: #66afe9;
-}
-
+/* Bookmarks list container */
 .bookmarks {
-  margin: 5px 5px;
-  padding: 3px;
+  margin: 10px;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
+/* Empty message */
+.bookmarks i {
+  display: block;
+  text-align: center;
+  color: #6c757d;
+  font-size: 13px;
+  margin: 10px 0;
+}
+
+/* Individual bookmark item */
 .bookmark {
   display: flex;
-  border-bottom-color: #00254d;
-  border-bottom-width: 1px;
-  border-bottom-style: solid;
-  border-radius: 0.8rem;
-  padding: 3px;
-  padding-bottom: 7px;
-  margin-bottom: 7px;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  border-radius: 10px;
+  padding: 8px 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  transition: all 0.25s ease;
+  border-left: 4px solid #4c79ff;
 }
 
+.bookmark:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* Title of each bookmark */
 .bookmark-title {
-  padding-left: 2px;
+  font-size: 13px;
+  color: #222;
+  font-weight: 500;
+  flex: 1;
+  padding-right: 8px;
+  word-break: break-word;
+}
+
+/* Controls (play/delete icons) */
+.bookmark-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
 }
 
 .bookmark-controls img {
-  margin: 0 4px;
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   cursor: pointer;
+  opacity: 0.75;
+  transition: all 0.2s ease;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.1));
 }
 
-.bookmark-controls {
-  flex: auto;
-  text-align: right;
+.bookmark-controls img:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* Textbox (if you add inputs later) */
+.textbox {
+  width: 100%;
+  font-size: 13px;
+  margin: 0;
+  padding: 6px 8px;
+  border: 1px solid #ccd3e0;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.textbox:focus {
+  outline: none;
+  border-color: #4c79ff;
+  box-shadow: 0 0 0 2px rgba(76, 121, 255, 0.2);
+}
+
+/* Scrollable section if many bookmarks exist */
+.bookmarks {
+  max-height: 320px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #c5c9d6 transparent;
+}
+
+.bookmarks::-webkit-scrollbar {
+  width: 6px;
+}
+
+.bookmarks::-webkit-scrollbar-thumb {
+  background-color: #c5c9d6;
+  border-radius: 6px;
+}
+
+/* Responsive hover effect for dark mode */
+@media (prefers-color-scheme: dark) {
+  .container {
+    background: linear-gradient(145deg, #1f1f1f, #2a2a2a);
+    color: #f1f1f1;
+  }
+
+  .title {
+    background: linear-gradient(135deg, #363795, #005c97);
+    color: #fff;
+  }
+
+  .bookmark {
+    background: #2e2e2e;
+    border-left-color: #4c79ff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  }
+
+  .bookmark-title {
+    color: #e2e2e2;
+  }
+
+  .textbox {
+    background: #2e2e2e;
+    border-color: #444;
+    color: #fff;
+  }
+
+  .bookmark-controls img {
+    filter: brightness(0.9);
+  }
+
+  .bookmarks::-webkit-scrollbar-thumb {
+    background-color: #555;
+  }
 }
